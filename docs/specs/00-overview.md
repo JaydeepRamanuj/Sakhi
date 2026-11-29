@@ -55,6 +55,8 @@ be revisited; the spec file that owns it is listed.
 | D12 | English first; copy lives in one `content/` module so Gujarati can be added | Open question in research | 01 |
 | D13 | **Vitest** for domain logic (prediction, dates, comfort picking); Playwright smoke test later | Dates are where bugs hide | 04 |
 | D14 | pnpm as package manager | Fast, strict | 04 |
+| D15 | Pin `web-push@3.6.7`, not the 3-week-old 4.0.0 | 4.0 changed its export shape; stable, typed version preferred | 04 |
+| D16 | Push tick every 30 min (GitHub Actions `0,30 * * * *`), times in 30-min steps | Matches the time picker; one nudge per local day (dedupe key) | 04 |
 
 ## 6. Spec index
 

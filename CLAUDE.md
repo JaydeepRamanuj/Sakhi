@@ -54,3 +54,13 @@ src/app/(app)/     screens with bottom nav    src/lib/comfort/ comfort picker
 src/components/    ui/ (shadcn), mochi/, …    src/content/     messages, moods, prompts
 public/sw.js       service worker (push, offline)
 ```
+
+## Next 16 gotchas (learned the hard way)
+
+- `cacheComponents` keeps previously visited routes mounted while hidden; when they become
+  visible again, effects re-run with possibly stale `useLiveQuery` values. Re-check the
+  database before doing redirects or other side effects based on live data.
+- Lint (React Compiler rules) rejects `setState` inside effects; derive state during
+  render or use the "adjust state while rendering" pattern instead.
+- Read `node_modules/next/dist/docs/` before using an unfamiliar Next API (see AGENTS.md).
+- `pnpm start` fails silently into an old server if the port is taken — kill old servers first.

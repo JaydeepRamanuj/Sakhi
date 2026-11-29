@@ -20,8 +20,9 @@ date-fns on local dates (no UTC shifts).
 5. `spread = clamp(round(stddev(L)), 1, 7)` when ≥ 2 lengths; otherwise `3` (wider when unsure).
 6. **Period length** = median of logged `(end − start + 1)` for closed periods (last 6),
    valid range 1–14; else `usualPeriodLength`.
-7. `nextStart = lastStart + cycleLength`. If `nextStart < today − spread` (i.e. she missed
-   logging a whole cycle) roll forward by `cycleLength` until it is not, and mark `confidence = "low"`.
+7. `nextStart = lastStart + cycleLength`. If today is more than `spread + cycleLength / 2` days
+   past `nextStart` (she probably missed logging a whole cycle) roll forward by `cycleLength`
+   until it is not, and mark `confidence = "low"`. Smaller overshoots are shown as `late`.
 8. Range = `[nextStart − spread, nextStart + spread]`.
 9. **Confidence**: `"early"` if < 2 valid lengths; `"low"` if spread ≥ 5 or rolled forward; else `"good"`.
 10. **Status** for today:
@@ -31,7 +32,8 @@ date-fns on local dates (no UTC shifts).
     - `late` — today > rangeEnd and no new period logged.
     - `normal` — otherwise.
 11. `cycleDay = today − lastStart + 1` (1-based). `null` if no periods.
-12. **Phase** (approximate, for comfort tagging only — never shown as fertility info):
+12. **Phase** (approximate, for comfort tagging only — never shown as fertility info).
+    An open period auto-closes after `max(10, periodLength + 3)` days.
     - `menstrual`: day 1 → periodLength
     - `follicular`: until `cycleLength − 16`
     - `ovulatory`: next 3 days (labelled "mid-cycle" in UI)
@@ -67,7 +69,7 @@ type Prediction = {
 | T1 | No periods | `hasData=false`, status `none` |
 | T2 | One period, usual 30 | nextStart = start+30, confidence `early`, spread 3 |
 | T3 | Regular 28,28,28 | spread 1, confidence `good` |
-| T4 | 26,33,27,30,28,31 | median 29.5→30 (round half up), spread clamped from stddev |
+| T4 | 26,33,27,30,28,31 | median 29, spread round(stddev)=2 |
 | T5 | One outlier 90-day gap | outlier ignored |
 | T6 | Double-log 5-day gap | ignored |
 | T7 | Today inside open period | status `period`, phase `menstrual` |

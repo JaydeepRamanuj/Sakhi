@@ -1,0 +1,24 @@
+# Sends the daily content-free push nudges (docs/specs/04-architecture.md §6).
+# Needs repository secrets SAKHI_URL (e.g. https://sakhi.vercel.app) and CRON_SECRET
+# (same value as the Vercel env var). Skips quietly until both are set.
+name: push-tick
+on:
+  schedule:
+    - cron: "0,30 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call tick endpoint
+        env:
+          SAKHI_URL: ${{ secrets.SAKHI_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$SAKHI_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Push not configured yet; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "$SAKHI_URL/api/push/tick" -H "Authorization: Bearer $CRON_SECRET"

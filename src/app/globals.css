@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Sakhi design tokens — see docs/specs/03-design-system.md.
+ * Components use these via Tailwind classes (bg-cream, text-cocoa, bg-rose …)
+ * or the shadcn semantic names (bg-primary, bg-card …). No raw hex in components.
+ */
+:root {
+  --cream: #fff8f3;
+  --blush: #f9d9dc;
+  --peach: #ffe3d3;
+  --lavender: #e6ddf6;
+  --mint: #dff1e8;
+  --butter: #fff1c9;
+  --sky: #dce3f7;
+  --rose: #e58a9b;
+  --rose-deep: #c25c72;
+  --plum: #8a68a8;
+  --cocoa: #5a4545;
+  --cocoa-soft: #8a7170;
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-strong: rgb(255 255 255 / 0.9);
+  --shadow-soft: 0 10px 34px -14px rgb(194 92 114 / 0.28);
+  --shadow-lift: 0 18px 44px -16px rgb(194 92 114 / 0.38);
+
+  /* shadcn semantic tokens */
+  --background: var(--cream);
+  --foreground: var(--cocoa);
+  --card: var(--glass);
+  --card-foreground: var(--cocoa);
+  --popover: #fffdfb;
+  --popover-foreground: var(--cocoa);
+  --primary: var(--rose-deep);
+  --primary-foreground: #ffffff;
+  --secondary: var(--blush);
+  --secondary-foreground: var(--cocoa);
+  --muted: #f6ebe6;
+  --muted-foreground: var(--cocoa-soft);
+  --accent: var(--lavender);
+  --accent-foreground: var(--cocoa);
+  --destructive: #c25c72;
+  --border: rgb(90 69 69 / 0.1);
+  --input: rgb(90 69 69 / 0.14);
+  --ring: var(--rose);
+  --radius: 1.25rem;
+}
+
+.dark {
+  --cream: #241a20;
+  --blush: #4a2f3a;
+  --peach: #4d3730;
+  --lavender: #3a3048;
+  --mint: #2c3b35;
+  --butter: #48402b;
+  --sky: #2f3448;
+  --rose: #f0a3b1;
+  --rose-deep: #f0a3b1;
+  --plum: #c9aee3;
+  --cocoa: #f6e9e6;
+  --cocoa-soft: #c4abad;
+  --glass: rgb(54 39 47 / 0.72);
+  --glass-strong: rgb(58 42 51 / 0.94);
+  --shadow-soft: 0 10px 34px -14px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 18px 44px -16px rgb(0 0 0 / 0.6);
+
+  --popover: #33252d;
+  --primary-foreground: #2a1b22;
+  --muted: #33262d;
+  --border: rgb(246 233 230 / 0.1);
+  --input: rgb(246 233 230 / 0.16);
+  --destructive: #f0a3b1;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-blush: var(--blush);
+  --color-peach: var(--peach);
+  --color-lavender: var(--lavender);
+  --color-mint: var(--mint);
+  --color-butter: var(--butter);
+  --color-sky: var(--sky);
+  --color-rose: var(--rose);
+  --color-rose-deep: var(--rose-deep);
+  --color-plum: var(--plum);
+  --color-cocoa: var(--cocoa);
+  --color-cocoa-soft: var(--cocoa-soft);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.4);
+  --radius-3xl: calc(var(--radius) * 1.8);
+  --radius-4xl: calc(var(--radius) * 2.2);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-drift-a: drift-a 26s ease-in-out infinite alternate;
+  --animate-drift-b: drift-b 32s ease-in-out infinite alternate;
+  --animate-drift-c: drift-c 38s ease-in-out infinite alternate;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes drift-a {
+    from { transform: translate3d(-10%, -6%, 0) scale(1); }
+    to { transform: translate3d(12%, 8%, 0) scale(1.15); }
+  }
+  @keyframes drift-b {
+    from { transform: translate3d(8%, 4%, 0) scale(1.1); }
+    to { transform: translate3d(-12%, -10%, 0) scale(0.95); }
+  }
+  @keyframes drift-c {
+    from { transform: translate3d(0, 10%, 0) scale(0.9); }
+    to { transform: translate3d(-6%, -8%, 0) scale(1.1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overscroll-behavior-y: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--rose-deep);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--blush);
+  }
+}
+
+@layer components {
+  /* Soft glass card used across screens */
+  .soft-card {
+    background: var(--glass);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid rgb(255 255 255 / 0.55);
+  }
+  .dark .soft-card {
+    border-color: rgb(255 255 255 / 0.06);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+.mochi-blink {
+  animation: mochi-blink 5.5s infinite;
+}
+@keyframes mochi-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+}
